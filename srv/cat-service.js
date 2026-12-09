@@ -11,6 +11,15 @@ export class CatalogService extends cds.ApplicationService { init() {
     console.log('After READ Books', books)
   })
 
+  this.on('logout', (req) => {
+      const user = req.user?.id || 'anonymous';
+      const res = req._?.res;
+      if (res) {
+        res.set('WWW-Authenticate', 'Basic realm="Users"');
+        return res.status(401).send(`Logged out ${user}. Refresh or close the tab to sign in again.`);
+      }
+      return `Logged out ${user}`;
+  });
 
   return super.init()
 }}

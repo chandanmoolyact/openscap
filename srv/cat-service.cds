@@ -5,4 +5,6 @@ using { cbt.cap as itschema} from  '../db/schema';
   entity Credentials @(restrict: [
     { grant: ['READ','WRITE'], to: 'admin' }
   ]) as projection on itschema.Credentials ;
+
+  function logout() returns String;
 } 

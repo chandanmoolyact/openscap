@@ -14,9 +14,23 @@
   },
   "private": true,
   "cds": {
+    "server":{
+      "index":true
+    },
     "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
       "[production]": {
-        "db": "sqlite",
+        "db": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": ":memory:"
+          }
+        },
         "auth": {
           "impl": "./srv/auth/custom-auth.js"
         } 

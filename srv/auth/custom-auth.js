@@ -1,5 +1,5 @@
-import { User } from '@sap/cds';
-import { timingSafeEqual } from 'crypto';
+import cds from '@sap/cds';
+import crypto from 'node:crypto';
 
 export default function basicAuth(req, res, next) {
   const expectedUser = process.env.APP_USER || 'admin';
@@ -11,13 +11,15 @@ export default function basicAuth(req, res, next) {
     const [user = '', ...rest] = decoded.split(':');
     const pass = rest.join(':');
 
-    const userMatch = user.length === expectedUser.length &&
-      timingSafeEqual(Buffer.from(user), Buffer.from(expectedUser));
-    const passMatch = pass.length === expectedPass.length &&
-      timingSafeEqual(Buffer.from(pass), Buffer.from(expectedPass));
+    const userMatch =
+      user.length === expectedUser.length &&
+      crypto.timingSafeEqual(Buffer.from(user), Buffer.from(expectedUser));
+    const passMatch =
+      pass.length === expectedPass.length &&
+      crypto.timingSafeEqual(Buffer.from(pass), Buffer.from(expectedPass));
 
     if (userMatch && passMatch) {
-      req.user = new User({ id: user, roles: ['admin', 'authenticated-user'] });
+      req.user = new cds.User({ id: user, roles: ['admin', 'authenticated-user'] });
       return next();
     }
   }
@@ -25,4 +27,4 @@ export default function basicAuth(req, res, next) {
   // Triggers the browser's built-in username/password popup
   res.setHeader('WWW-Authenticate', 'Basic realm="CAP App"');
   return res.status(401).send('Authentication required');
-};
+}

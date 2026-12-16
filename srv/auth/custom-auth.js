@@ -1,7 +1,7 @@
-const cds = require('@sap/cds');
-const crypto = require('crypto');
+import { User } from '@sap/cds';
+import { timingSafeEqual } from 'crypto';
 
-module.exports = function basicAuth(req, res, next) {
+export default function basicAuth(req, res, next) {
   const expectedUser = process.env.APP_USER || 'admin';
   const expectedPass = process.env.APP_PASS || 'admin123';
 
@@ -12,12 +12,12 @@ module.exports = function basicAuth(req, res, next) {
     const pass = rest.join(':');
 
     const userMatch = user.length === expectedUser.length &&
-      crypto.timingSafeEqual(Buffer.from(user), Buffer.from(expectedUser));
+      timingSafeEqual(Buffer.from(user), Buffer.from(expectedUser));
     const passMatch = pass.length === expectedPass.length &&
-      crypto.timingSafeEqual(Buffer.from(pass), Buffer.from(expectedPass));
+      timingSafeEqual(Buffer.from(pass), Buffer.from(expectedPass));
 
     if (userMatch && passMatch) {
-      req.user = new cds.User({ id: user, roles: ['admin', 'authenticated-user'] });
+      req.user = new User({ id: user, roles: ['admin', 'authenticated-user'] });
       return next();
     }
   }

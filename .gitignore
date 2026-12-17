@@ -17,4 +17,4 @@ mta_archives/
 .DS_Store
 
 # @cap-js/cds-typer
-@cds-models
+@cds-models 
